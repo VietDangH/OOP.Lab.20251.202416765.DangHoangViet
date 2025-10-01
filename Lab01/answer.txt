@@ -1,17 +1,18 @@
 1. What happens if users choose “Cancel”?
-    Choosing "Cancel" and "No" are the same. Therefore, if the users choose "Cancel", the result will be "No".
+    In the code, only option "Yes" is checked, any other options will be treated as option "No". 
+    Therefore, Choosing "Cancel" and "No" are the same. If the users choose "Cancel", the result will be "You've chosen: No".
 2. How to customize the options to users, e.g. only two options: “Yes” and “No”, OR “I do” and “I don’t”
     In order to customize the options to users, we can use the function "JOptionPane.showOptionDialog" with the syntax:
 
     public static int showOptionDialog(
     Component parentComponent,          # the parent window
-    Object message,                     # the displayed message
+    Object message,                     # the displayed message in the dialog
     String title,                       # the dialog's title
-    int optionType,                     # type of option
-    int messageType,                    # type of message
-    Icon icon,                          # displayed icons in the dialog
-    Object[] options,                   # array of customized buttons
-    Object initialValue                 # the default button selected when the dialog opens
+    int optionType,                     # the type of option
+    int messageType,                    # the type of message
+    Icon icon,                          # the displayed icons in the dialog
+    Object[] options,                   # the array of customized options
+    Object initialValue                 # the default selected option
     )
 
     For example, if we want only two options: “Yes” and “No”:

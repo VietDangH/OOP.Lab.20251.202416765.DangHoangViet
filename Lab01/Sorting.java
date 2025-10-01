@@ -18,7 +18,7 @@ public class Sorting {
 
         Arrays.sort(arr);
 
-        System.out.println("The Sorted array: " + Arrays.toString(arr));
+        System.out.println("The sorted array: " + Arrays.toString(arr));
         System.out.println("The sum of the array: " + sum);
         System.out.println("The average value of the array: " + average);
         scanner.close();

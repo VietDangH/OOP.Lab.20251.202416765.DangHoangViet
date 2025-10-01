@@ -4,39 +4,41 @@
 2. How to customize the options to users, e.g. only two options: “Yes” and “No”, OR “I do” and “I don’t”
     In order to customize the options to users, we can use the function "JOptionPane.showOptionDialog" with the syntax:
 
-    public static int showOptionDialog(
-    Component parentComponent,          # the parent window
-    Object message,                     # the displayed message in the dialog
-    String title,                       # the dialog's title
-    int optionType,                     # the type of option
-    int messageType,                    # the type of message
-    Icon icon,                          # the displayed icons in the dialog
-    Object[] options,                   # the array of customized options
-    Object initialValue                 # the default selected option
-    )
+        public static int showOptionDialog(
+        Component parentComponent,          # the parent window
+        Object message,                     # the displayed message in the dialog
+        String title,                       # the dialog's title
+        int optionType,                     # the type of option
+        int messageType,                    # the type of message
+        Icon icon,                          # the displayed icons in the dialog
+        Object[] options,                   # the array of customized options
+        Object initialValue                 # the default selected option
+        )
 
     For example, if we want only two options: “Yes” and “No”:
-    Object[] options = {"Yes", "No"};
-    int choice = JOptionPane.showOptionDialog(
-        null,
-        "Do you want to change to the first class ticket?",
-        "Ticket Option",
-        JOptionPane.YES_NO_OPTION,
-        JOptionPane.QUESTION_MESSAGE,
-        null,
-        options,
-        options[0]   
-    );
+
+        Object[] options = {"Yes", "No"};
+        int choice = JOptionPane.showOptionDialog(
+            null,
+            "Do you want to change to the first class ticket?",
+            "Ticket Option",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]   
+        );
 
     Or if we want two options: “I do” and “I don’t”:
-    Object[] options = {"I do", "I don't"};
-    int choice = JOptionPane.showOptionDialog(
-        null,
-        "Do you want to change to the first class ticket?",
-        "Ticket Option",
-        JOptionPane.YES_NO_OPTION,
-        JOptionPane.QUESTION_MESSAGE,
-        null,
-        options,
-        options[0]   
-    );
+
+        Object[] options = {"I do", "I don't"};
+        int choice = JOptionPane.showOptionDialog(
+            null,
+            "Do you want to change to the first class ticket?",
+            "Ticket Option",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0]   
+        );

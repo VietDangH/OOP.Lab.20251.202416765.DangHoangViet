@@ -13,6 +13,7 @@ public class ConcatenationInLoops {
         }
         System.out.println(System.currentTimeMillis() - start);
 
+        
         r = new Random(123);
         start = System.currentTimeMillis();
         StringBuilder sb = new StringBuilder();
@@ -21,6 +22,7 @@ public class ConcatenationInLoops {
         }
         s = sb.toString();
         System.out.println(System.currentTimeMillis() - start);
+        
         
         r = new Random(123);
         start = System.currentTimeMillis();

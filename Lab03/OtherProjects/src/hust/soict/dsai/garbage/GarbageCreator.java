@@ -1,26 +1,29 @@
 package hust.soict.dsai.garbage;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.io.IOException;
 
 public class GarbageCreator {
     public static void main(String[] args) {
         String filename = "text.txt";
-        long start = System.currentTimeMillis();
+        byte[] inputBytes = { 0 };
+        long startTime, endTime;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(filename))) {
-            String line;
-            String content = "";
-            while ((line = reader.readLine()) != null) {
-                content += line; 
+        try {
+            inputBytes = Files.readAllBytes(Paths.get(filename));
+            startTime = System.currentTimeMillis();
+
+            String outputString = "";
+            for (byte b : inputBytes) {
+                outputString += (char) b;
             }
-            System.out.println("File length: " + content.length());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
-        long end = System.currentTimeMillis();
-        System.out.println("Time: " + (end - start) + " ms");
+            endTime = System.currentTimeMillis();
+            System.out.println(endTime - startTime);
+
+        } catch (IOException e) {
+        	
+        }
     }
 }

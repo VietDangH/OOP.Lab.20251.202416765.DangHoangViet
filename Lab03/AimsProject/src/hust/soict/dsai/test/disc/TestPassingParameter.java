@@ -6,7 +6,11 @@ public class TestPassingParameter {
 		DigitalVideoDisc jungleDVD = new DigitalVideoDisc("Jungle");
 		DigitalVideoDisc cinderellaDVD = new DigitalVideoDisc("Cinderella");
 		
-		swap(jungleDVD, cinderellaDVD);
+		DigitalVideoDisc[] discs = {jungleDVD, cinderellaDVD};
+		swap(discs);
+		jungleDVD = discs[0];
+		cinderellaDVD = discs[1];
+		
 		System.out.println("jungle dvd title: " + jungleDVD.getTitle());
 		System.out.println("cinderella dvd title: " + cinderellaDVD.getTitle());
 		
@@ -14,14 +18,10 @@ public class TestPassingParameter {
 		System.out.println("jungle dvd title: " + jungleDVD.getTitle());
 	}
 	
-//	public static void swap(Object o1, Object o2) {
-//		Object tmp = o1;
-//		o1 = o2;
-//		o2 = tmp;
-//	}
-	
-	public static void swap(Object o1, Object o2) {
-		
+	public static void swap(DigitalVideoDisc[] discs) {
+	    DigitalVideoDisc tmp = discs[0];
+	    discs[0] = discs[1];
+	    discs[1] = tmp;
 	}
 	
 	public static void changeTitle(DigitalVideoDisc dvd, String title) {

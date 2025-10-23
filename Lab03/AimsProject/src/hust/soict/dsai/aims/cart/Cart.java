@@ -17,29 +17,29 @@ public class Cart {
 		}
 	}
 	
-//	public void addDigitalVideoDisc(DigitalVideoDisc[] dvdList) {
-//		int n = dvdList.length;
+	public void addDigitalVideoDisc(DigitalVideoDisc[] dvdList) {
+		int n = dvdList.length;
+		if (qtyOrdered+n <= MAX_NUMBERS_ORDERED) {
+			for (int i=0; i<n; i++) {
+				addDigitalVideoDisc(dvdList[i]);
+			}
+		}
+		else {
+			System.out.println("There is not enough space");
+		}
+	}
+	
+//	public void addDigitalVideoDisc(DigitalVideoDisc... dvds) {
+//		int n = dvds.length;
 //		if (qtyOrdered+n <= MAX_NUMBERS_ORDERED) {
-//			for (int i=0; i<n; i++) {
-//				addDigitalVideoDisc(dvdList[i]);
+//			for (DigitalVideoDisc i: dvds) {
+//				addDigitalVideoDisc(i);
 //			}
 //		}
 //		else {
 //			System.out.println("There is not enough space");
 //		}
 //	}
-	
-	public void addDigitalVideoDisc(DigitalVideoDisc... dvds) {
-		int n = dvds.length;
-		if (qtyOrdered+n <= MAX_NUMBERS_ORDERED) {
-			for (DigitalVideoDisc i: dvds) {
-				addDigitalVideoDisc(i);
-			}
-		}
-		else {
-			System.out.println("There is not enough spacet");
-		}
-	}
 	
 	public void addDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2){
 		if (qtyOrdered+2 <= MAX_NUMBERS_ORDERED) {
@@ -73,19 +73,6 @@ public class Cart {
 		return sum;
 	}
 
-	public void displayCartItems() {
-		System.out.println("--------------------------------------");
-		if (qtyOrdered == 0) {
-			System.out.print("The cart is empty");
-			return;
-		}
-		System.out.printf("%-3s %-20s %7s%n", "No", "Title", "Cost");
-		for (int i=0; i<qtyOrdered; i++) {
-			System.out.printf("%-3d %-20s %7.2f%n", (i+1), itemOrdered[i].getTitle(), itemOrdered[i].getCost());
-		}
-		System.out.println("--------------------------------------");
-	}
-	
 	public void print() {
 		System.out.println("***********************CART***********************");
 		System.out.println("Ordered Items: ");

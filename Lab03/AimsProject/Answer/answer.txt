@@ -1,8 +1,8 @@
-Question: If you create a constructor method to build a DVD by title then create a constructor method to build a DVD by category. 
-          Does JAVA allow you to do this?
-
-      Yes, Java allows us to do this. This is called constructor overloading.
-      We can have multiple constructors in one class, but each of them must have different parameter lists.
-      When we create a new object, Java will call the appropriate constructor based on the provided arguments.
-      If two constructors have the same parameters, Java will not allow it because it wouldn’t know which one to use.
-
+1. After the call of swap(jungleDVD, cinderellaDVD) why does the title of these two objects still remain?
+    Since Java is pass-by-value, jungleDVD and cinderellaDVD are copies of the references to the two objects.
+    Swapping the objects inside the method only changes these local reference copies.
+    Therefore, outside the method, jungleDVD and cinderellaDVD still point to their original objects.
+2. After the call of changeTitle(jungleDVD, cinderellaDVD.getTitle()) why is the title of the JungleDVD changed?
+    In this case, jungleDVD is also a copy of the reference to the object.
+    However, the method uses this reference to modify the object itself, not to change which object the reference points to.
+    Since both the inside and outside references point to the same object in memory, the object’s title is actually changed.

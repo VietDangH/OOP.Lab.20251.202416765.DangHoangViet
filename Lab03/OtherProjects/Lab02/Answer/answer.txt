@@ -1,0 +1,8 @@
+Question: If you create a constructor method to build a DVD by title then create a constructor method to build a DVD by category. 
+          Does JAVA allow you to do this?
+
+      Yes, Java allows us to do this. This is called constructor overloading.
+      We can have multiple constructors in one class, but each of them must have different parameter lists.
+      When we create a new object, Java will call the appropriate constructor based on the provided arguments.
+      If two constructors have the same parameters, Java will not allow it because it wouldn’t know which one to use.
+

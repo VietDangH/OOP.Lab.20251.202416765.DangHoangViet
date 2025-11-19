@@ -1,8 +1,0 @@
-1. After the call of swap(jungleDVD, cinderellaDVD) why does the title of these two objects still remain?
-    Since Java is pass-by-value, jungleDVD and cinderellaDVD are copies of the references to the two objects.
-    Swapping the objects inside the method only changes these local reference copies.
-    Therefore, outside the method, jungleDVD and cinderellaDVD still point to their original objects.
-2. After the call of changeTitle(jungleDVD, cinderellaDVD.getTitle()) why is the title of the JungleDVD changed?
-    In this case, jungleDVD is also a copy of the reference to the object.
-    However, the method uses this reference to modify the object itself, not to change which object the reference points to.
-    Since both the inside and outside references point to the same object in memory, the object’s title is actually changed.

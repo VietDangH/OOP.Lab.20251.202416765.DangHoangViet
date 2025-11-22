@@ -47,11 +47,10 @@ public class Aims {
 		System.out.println("Please choose a number: 0-1-2-3-4-5");
 	}
 	
-	public static void viewStore(Store store, Cart cart) {
+	public static void viewStore(Store store, Cart cart, Scanner scanner) {
 		int choice = -1;
 		String title;
 		Media m;
-		Scanner scanner = new Scanner(System.in);
 		
 		while (choice != 0) {
             storeMenu();
@@ -67,7 +66,7 @@ public class Aims {
                     } 
 					else {
 						System.out.println(m.toString());;
-						mediaAction(m, cart);
+						mediaAction(m, cart, scanner);
                     }
                     break;
 
@@ -80,9 +79,7 @@ public class Aims {
                     } 
 					else {
                         cart.addMedia(m);
-						if (m instanceof DigitalVideoDisc) {
-							System.out.println("The number of DVDs in the cart is:  " + cart.countDVDs());
-						}
+						System.out.println("The number of DVDs in the cart is:  " + cart.countDVDs());
                     }
                     break;
 
@@ -101,20 +98,20 @@ public class Aims {
                     break;
 
 				case 4:
-					viewCart(cart);
+					viewCart(cart, scanner);
+					break;
+
+				case 0:
 					break;
 
                 default:
                     break;
             }
         }
-
-		scanner.close();
 	}
 	
-	public static void mediaAction(Media m, Cart cart) {
+	public static void mediaAction(Media m, Cart cart, Scanner scanner) {
 		int choice = -1;
-		Scanner scanner = new Scanner(System.in);
 
 		while (choice != 0) {
 			mediaDetailsMenu();
@@ -136,14 +133,12 @@ public class Aims {
 					break;
 			}
 		}
-		scanner.close();
 	}
 
-	public static void updateStore(Store store) {
+	public static void updateStore(Store store, Scanner scanner) {
 		int choice = -1;
 		String title;
 		Media m;
-		Scanner scanner = new Scanner(System.in);
 		
 		while (choice != 0) {
 			System.out.println("1. Add media");
@@ -152,7 +147,7 @@ public class Aims {
 			choice = scanner.nextInt();
 			if (choice == 1) {
 				System.out.print("Please enter the title of the media: ");
-				title = sc.next();
+				title = scanner.next();
 				m = store.searchByTitle(title);
 				if (m == null) {
                     System.out.println("Media not found");
@@ -163,7 +158,8 @@ public class Aims {
 			} 
 			else if (choice == 2) {
 				System.out.print("Please enter the title of the media: ");
-				title = sc.next();
+				title = scanner.next();
+				m = store.searchByTitle(title);
 				if (m == null) {
                     System.out.println("Media not found");
                 } 
@@ -171,14 +167,13 @@ public class Aims {
 					store.removeMedia(m);
                 }
         	}
-		}
+		};
 	}
 	
-	public static void viewCart(Cart cart) {
+	public static void viewCart(Cart cart, Scanner scanner) {
 		int choice = -1;
 		String title;
 		Media m;
-		Scanner scanner = new Scanner(System.in);
 		cart.print();
 
 		while (choice != 0) {
@@ -187,11 +182,11 @@ public class Aims {
             
             switch (choice) {
                 case 1:
-					filterInCart(cart);
+					filterInCart(cart, scanner);
                     break;
 
                 case 2:
-                    sortInCart(cart);
+                    sortInCart(cart, scanner);
                     break;
 
                 case 3:
@@ -226,14 +221,11 @@ public class Aims {
                 default:
                     break;
             }
-        }
-
-		scanner.close();
+        };
 	}
 
-	public static void filterInCart(Cart cart) {
+	public static void filterInCart(Cart cart, Scanner scanner) {
 		int choice = -1;
-		Scanner scanner = new Scanner(System.in);
 
 		while (choice != 0) {
 			System.out.println("1. Filter by ID");
@@ -250,16 +242,18 @@ public class Aims {
 			else if (choice == 2) {
 				System.out.print("Please enter the title of the media: ");
 				String title = scanner.next();
-				for (Media i: cart.filterById(title)) {
+				for (Media i: cart.filterByTitle(title)) {
 					i.toString();
 				}
         	}
+			else {
+				break;
+			}
 		}
 	}
 
-	public static void sortInCart(Cart cart) {
+	public static void sortInCart(Cart cart, Scanner scanner) {
 		int choice = -1;
-		Scanner scanner = new Scanner(System.in);
 		
 		while (choice != 0) {
 			System.out.println("1. Sort by cost");
@@ -276,9 +270,10 @@ public class Aims {
 				cart.sortByTitle();
 				cart.print();
         	}
+			else {
+				break;
+			}
 		}
-
-		scanner.close();
 	}
 	public static void main(String[] args) {
 		Store store = new Store();     
@@ -292,15 +287,15 @@ public class Aims {
 
 			switch (choice) {
 				case 1:
-					viewStore(store, cart);
+					viewStore(store, cart, scanner);
 					break;
 
 				case 2:
-					updateStore(store);
+					updateStore(store, scanner);
 					break;
 				
 				case 3:
-					viewCart(cart);
+					viewCart(cart, scanner);
 					break;
 
 				case 0:
@@ -311,7 +306,6 @@ public class Aims {
 					break;
 			}
 		}
-		
 		scanner.close();
 	}
 }

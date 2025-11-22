@@ -1,7 +1,5 @@
 import java.util.*;
 
-import hust.soict.dsai.aims.media.Media;
-
 public class Cart {
 	private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
 	
@@ -41,24 +39,22 @@ public class Cart {
 		System.out.println("**************************************************");
 	}
 	
-	public void searchByID(int id) {
+	public Media searchByID(int id) {
 		for (Media i: itemsOrdered) {
 			if (i.isMatch(id)) {
-				System.out.println(i.toString());
-				return;
+				return i;
 			}
-			System.out.println("Not found");
 		}
+		return null;
 	}
 	
-	public void searchByTitle(String title) {
+	public Media searchByTitle(String title) {
 		for (Media i: itemsOrdered) {
 			if (i.isMatch(title)) {
-				System.out.println(i.toString());
-				return;
+				return i;
 			}
-			System.out.println("Not found");
 		}
+		return null;
 	}
 	
 	public void sortByCost() {
@@ -66,7 +62,7 @@ public class Cart {
 	}
 	
 	public void sortByTitle() {
-		Collections.sort(itemsOrdered, Media.COMPARE_BY_TITE_COST);
+		Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
 	}
 
 	public int countDVDs() {
@@ -79,7 +75,7 @@ public class Cart {
 		return cnt;
 	}
 
-	public ArrayList filterById(int id) {
+	public ArrayList<Media> filterById(int id) {
 		ArrayList<Media> items = new ArrayList<Media>();
 		for (Media i: itemsOrdered) {
 			if (i.isMatch(id)) {
@@ -89,7 +85,7 @@ public class Cart {
 		return items;
 	}
 
-	public ArrayList filterByTitle(string title) {
+	public ArrayList<Media> filterByTitle(String title) {
 		ArrayList<Media> items = new ArrayList<Media>();
 		for (Media i: itemsOrdered) {
 			if (i.isMatch(title)) {

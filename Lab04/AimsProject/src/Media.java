@@ -1,9 +1,11 @@
+import java.util.*;
+
 public abstract class Media {
 	private int id; 
 	private String title;
 	private String category;
 	private float cost;
-	public static final Comparator<Media> COMPARE_BY_TITE_COST = 
+	public static final Comparator<Media> COMPARE_BY_TITLE_COST = 
 			new MediaComparatorByTitleCost();
 	public static final Comparator<Media> COMPARE_BY_COST_TITLE = 
 			new MediaComparatorByCostTitle();
@@ -16,10 +18,6 @@ public abstract class Media {
 	
 	public int getId() {
 		return id;
-	}
-
-	public void setId(int id) {
-		this.id = id;
 	}
 
 	public String getTitle() {

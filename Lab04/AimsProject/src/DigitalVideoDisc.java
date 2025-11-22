@@ -1,10 +1,7 @@
 public class DigitalVideoDisc extends Disc implements Playable {
-	private static int nbDigitalVideoDiscs = 0;
 	
 	public DigitalVideoDisc(String title, String category, float cost, int length, String director) {
 		super(title, category, cost, length, director);
-		nbDigitalVideoDiscs++;
-		setId(nbDigitalVideoDiscs);
 	}
 	
 	@Override

@@ -1,8 +1,56 @@
-1. After the call of swap(jungleDVD, cinderellaDVD) why does the title of these two objects still remain?
-    Since Java is pass-by-value, jungleDVD and cinderellaDVD are copies of the references to the two objects.
-    Swapping the objects inside the method only changes these local reference copies.
-    Therefore, outside the method, jungleDVD and cinderellaDVD still point to their original objects.
-2. After the call of changeTitle(jungleDVD, cinderellaDVD.getTitle()) why is the title of the JungleDVD changed?
-    In this case, jungleDVD is also a copy of the reference to the object.
-    However, the method uses this reference to modify the object itself, not to change which object the reference points to.
-    Since both the inside and outside references point to the same object in memory, the object’s title is actually changed.
+Question: Alternatively, to compare items in the cart, instead of using Comparator, we can use the
+Comparable interface and override the compareTo() method. You can refer to the Java docs to see the
+information of this interface.
+Suppose we are taking this Comparable interface approach.
+
+- What class should implement the Comparable interface?
+We should use the class whose instances that we want to sort to implement the Comparable interface.
+That would be Media class: 
+public class Media implements Comparable<Media> {
+    public int compareTo(Media that) {
+  
+    }
+}
+
+- In those classes, how should you implement the compareTo() method be to reflect the ordering that we
+want?
+Our lab requires 2 types of ordering for sorting the media and here are the implementation for each of them:
+
+Title ->  Cost :
+public int compareTo(Media that) {
+    int titleCmp = this.getTitle().compareToIgnoreCase(that.getTitle());
+    if (titleCmp != 0) return titleCmp;
+    return Float.compare(this.getCost(), that.getCost());
+}
+
+Cost -> Title :
+public int compareTo(Media that) {
+    int costCmp = Float.compare(this.getCost(), that.getCost());
+    if (costCmp != 0) return costCmp;
+    return this.getTitle().compareToIgnoreCase(that.getTitle());
+}
+
+- Can we have two ordering rules of the item (by title then cost and by cost then title) if we use this
+Comparable interface approach?
+No, Comparable only defines one natural ordering. If we need multiple orderings, we have to use Comparator objects. 
+
+- Suppose the DVDs has a different ordering rule from the other media types, that is by title, then decreasing
+length, then cost. How would you modify your code to allow this?
+In this case, we have to override the compareTo() method for the DigitalVideoDisc class:
+
+@Override
+public int compareTo(Media obj) {
+        if (obj instanceof DigitalVideoDisc) {
+	   DigitalVideoDisc that = (DigitalVideoDisc) obj;
+
+            int titleCmp = this.getTitle().compareToIgnoreCase(that.getTitle());
+            if (titleCmp != 0) return titleCmp;
+
+            int lengthCmp = Integer.compare(that.getLength(), this.getLength());  
+            if (lengthCmp != 0) return lengthCmp;
+
+            return Float.compare(this.getCost(), that.getCost());
+        }
+        return super.compareTo(obj);
+}
+

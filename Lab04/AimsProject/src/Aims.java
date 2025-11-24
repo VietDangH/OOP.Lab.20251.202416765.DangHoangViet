@@ -137,7 +137,7 @@ public class Aims {
 
 	public static void updateStore(Store store, Scanner scanner) {
 		int choice = -1;
-		String title;
+		String title, director;
 		Media m;
 		
 		while (choice != 0) {
@@ -146,18 +146,48 @@ public class Aims {
         	System.out.println("0. Back");
 			choice = scanner.nextInt();
 			if (choice == 1) {
-				System.out.print("Please enter the title of the media: ");
+				System.out.println("Please choose the type of the media: ");
+				System.out.println("1. Book");
+        		System.out.println("2. Digital Video Disc");
+				System.out.println("3. Compact Disc");
+        		System.out.println("0. Back");
+				int choosenType = scanner.nextInt();
+				System.out.println("Please enter the title of the media: ");
 				title = scanner.next();
-				m = store.searchByTitle(title);
-				if (m == null) {
-                    System.out.println("Media not found");
-                } 
-				else {
-					store.addMedia(m);
-                }
+				System.out.println("Please enter the category of the media: ");
+				String category = scanner.next();
+				System.out.println("Please enter the cost of the media: ");
+				float cost = scanner.nextFloat();
+				switch (choosenType) {
+					case 1:
+						m = new Book(title, category, cost);
+						store.addMedia(m);
+						break;
+
+					case 2:
+						System.out.println("Please enter the length of the media: ");
+						int length = scanner.nextInt();
+						System.out.println("Please enter the director of the media: ");
+						director = scanner.next();
+						m = new DigitalVideoDisc(title, category, cost, length, director);
+						store.addMedia(m);
+						break;
+
+					case 3:
+						System.out.println("Please enter the director of the media: ");
+						director = scanner.next();
+						System.out.println("Please enter the artist of the media: ");
+						String artist = scanner.next();
+						m = new CompactDisc(title, category, cost, 0, director, artist);
+						store.addMedia(m);
+						break;
+
+					default:
+						break;
+				}
 			} 
 			else if (choice == 2) {
-				System.out.print("Please enter the title of the media: ");
+				System.out.println("Please enter the title of the media: ");
 				title = scanner.next();
 				m = store.searchByTitle(title);
 				if (m == null) {
@@ -233,17 +263,17 @@ public class Aims {
         	System.out.println("0. Back");
 			choice = scanner.nextInt();
 			if (choice == 1) {
-				System.out.print("Please enter the ID of the media: ");
+				System.out.println("Please enter the ID of the media: ");
 				int id = scanner.nextInt();
 				for (Media i: cart.filterById(id)) {
 					i.toString();
 				}
 			} 
 			else if (choice == 2) {
-				System.out.print("Please enter the title of the media: ");
+				System.out.println("Please enter the title of the media: ");
 				String title = scanner.next();
 				for (Media i: cart.filterByTitle(title)) {
-					i.toString();
+					System.out.println(i.toString());
 				}
         	}
 			else {

@@ -1,7 +1,14 @@
-import java.util.*;
+package hust.soict.dsai.aims.cart;
+import java.util.ArrayList;
+import java.util.Collections;
+
+import hust.soict.dsai.aims.disc.DigitalVideoDisc;
+import hust.soict.dsai.aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Cart {
-	private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
+	private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
 	
 	public void addMedia(Media media) {
 		 if (!itemsOrdered.contains(media)) {
@@ -93,5 +100,9 @@ public class Cart {
 			}
 		}
 		return items;
+	}
+	
+	public ObservableList<Media> getItemsOrdered() {
+		return itemsOrdered;
 	}
 }

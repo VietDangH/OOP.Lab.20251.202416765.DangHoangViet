@@ -1,4 +1,17 @@
+package hust.soict.dsai.aims;
+
 import java.util.Scanner;
+
+import hust.soict.dsai.aims.cart.Cart;
+import hust.soict.dsai.aims.disc.DigitalVideoDisc;
+import hust.soict.dsai.aims.exception.PlayerException;
+import hust.soict.dsai.aims.media.Book;
+import hust.soict.dsai.aims.media.CompactDisc;
+import hust.soict.dsai.aims.media.Media;
+import hust.soict.dsai.aims.media.Playable;
+import hust.soict.dsai.aims.store.Store;
+
+
 
 public class Aims {
 	public static void showMenu() {
@@ -84,14 +97,19 @@ public class Aims {
                     break;
 
                 case 3:
-                   	System.out.println("Please enter the title of the media");
+                    System.out.println("Please enter the title of the media");
                     title = scanner.next();
-					m = store.searchByTitle(title);
-					if (m == null) {
+                    m = store.searchByTitle(title);
+
+                    if (m == null) {
                         System.out.println("Media not found");
                     } 
-					else if (m instanceof Playable) {
-                        ((Playable) m).play();
+                    else if (m instanceof Playable) {
+                        try {
+                            ((Playable) m).play();
+                        } catch (PlayerException ex) {
+                            System.err.println(ex.getMessage());
+                        }
                     } else {
                         System.out.println("This media cannot be played");
                     }
@@ -123,12 +141,18 @@ public class Aims {
 					break;
 				
 				case 2:
-					if (m instanceof Playable) {
-						((Playable)m).play();
-					}
-					else {
-						System.out.println("This media cannot be played!");
-					}
+				    if (m instanceof Playable) {
+				        try {
+				            ((Playable)m).play();
+				        } catch (PlayerException ex) {
+				            System.err.println(ex.getMessage());
+				        }
+				    }
+				    else {
+				        System.out.println("This media cannot be played!");
+				    }
+				    break;
+
 				default:
 					break;
 			}
@@ -231,19 +255,25 @@ public class Aims {
 					}
                     break;
 
-				case 4:
-					System.out.println("Please enter the title of the media");
+                case 4:
+                    System.out.println("Please enter the title of the media");
                     title = scanner.next();
-					m = cart.searchByTitle(title);
-					if (m == null) {
+                    m = cart.searchByTitle(title);
+
+                    if (m == null) {
                         System.out.println("Media not found");
-                    } 
-					else if (m instanceof Playable) {
-                        ((Playable) m).play();
-                    } else {
+                    }
+                    else if (m instanceof Playable) {
+                        try {
+                            ((Playable) m).play();
+                        } catch (PlayerException ex) {
+                            System.err.println(ex.getMessage());
+                        }
+                    }
+                    else {
                         System.out.println("This media cannot be played");
                     }
-					break;
+                    break;
 
 				case 5:
 					System.out.println("Done");

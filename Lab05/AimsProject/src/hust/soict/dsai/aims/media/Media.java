@@ -1,3 +1,5 @@
+package hust.soict.dsai.aims.media;
+
 import java.util.*;
 
 public abstract class Media {
@@ -36,11 +38,16 @@ public abstract class Media {
 	public boolean equals(Object obj) {
 	    if (this == obj) return true;               
 	    if (obj == null) return false;              
-	    if (getClass() != obj.getClass()) return false; 
+
+	    if (getClass() != obj.getClass()) return false;
 
 	    Media that = (Media) obj;
-	    return this.title.equals(that.title);
+
+	    if (this.title == null || that.title == null) return false;
+
+	    return this.title.equalsIgnoreCase(that.title);
 	}
+
 	
 	public boolean isMatch(String title) {
 		return getTitle().equalsIgnoreCase(title);

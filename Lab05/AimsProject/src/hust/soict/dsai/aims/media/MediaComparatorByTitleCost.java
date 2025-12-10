@@ -1,3 +1,5 @@
+package hust.soict.dsai.aims.media;
+
 import java.util.*;
 
 public class MediaComparatorByTitleCost implements Comparator<Media>{

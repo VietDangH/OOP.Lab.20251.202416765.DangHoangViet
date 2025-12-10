@@ -1,3 +1,5 @@
+package hust.soict.dsai.aims.store;
+import hust.soict.dsai.aims.media.*;
 import java.util.*;
 
 public class Store {
@@ -44,5 +46,9 @@ public class Store {
 			}
 		}
 		return null;
+	}
+	
+	public ArrayList<Media> getItemsInStore() {
+		return itemsInStore;
 	}
 }
